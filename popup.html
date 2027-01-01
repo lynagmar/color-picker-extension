@@ -1,21 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <link rel="stylesheet" href="popup.css">
-    <title>Color Picker Extension</title>
-</head>
-<body>
-    <h1>Color Picker</h1>
-    <div class="container">
-    <div id="list" class="list">
-        
-    </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8F7F5" />
+    <title>Color Picker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <button
+          class="icon-button"
+          id="theme-toggle"
+          title="Switch to dark mode"
+          aria-label="Switch to dark mode"
+        >
+          ☾
+        </button>
 
-    <div id="color" class="color">
-        <button id="color-picker" class="color-picker">&#128269;</button>
-        <button id="save" class="save">save</button>
-    </div>
-    </div>
+        <h1>Color Picker</h1>
+
+        <button
+          class="icon-button"
+          id="clear-colors"
+          aria-label="Clear saved colors"
+          title="Clear saved colors"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          >
+            <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6" />
+            <path d="M10 11v5m4-5v5" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="current-color">
+        <div class="preview" id="color-preview">
+          <input
+            type="color"
+            id="native-picker"
+            value="#9278E8"
+            aria-label="Choose a color"
+          />
+          <span class="preview-hint">CLICK TO EDIT</span>
+        </div>
+
+        <div class="color-info">
+          <div class="hex-group">
+            <span class="hex-label">HEX</span>
+            <input
+              type="text"
+              id="hex-value"
+              value="#9278E8"
+              maxlength="7"
+              spellcheck="false"
+              aria-label="HEX color value"
+            />
+          </div>
+
+          <button
+            class="copy-button"
+            id="copy-hex"
+            type="button"
+            aria-label="Copy HEX"
+            title="Copy HEX"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="8" y="8" width="12" height="12" rx="2" />
+              <path
+                d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="formats">
+          <button class="format" type="button" data-format="rgb">
+            <span>RGB</span>
+            <strong id="rgb-value">146, 120, 232</strong>
+          </button>
+
+          <button class="format" type="button" data-format="hsl">
+            <span>HSL</span>
+            <strong id="hsl-value">254, 70%, 69%</strong>
+          </button>
+        </div>
+      </section>
+
+      <button
+        class="pick-button"
+        id="color-picker"
+        type="button"
+        aria-label="Pick a color from the screen"
+        title="Pick a color from the screen"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="m15 5 4 4M4 20l4-.8L19.5 7.7a2.8 2.8 0 0 0-4-4L4.8 15.4 4 20Z"
+          />
+        </svg>
+      </button>
+
+      <button class="save-button" id="save" type="button">
+        <span>＋ Save color</span>
+      </button>
+
+      <section class="saved-section">
+        <div class="section-header">
+          <h2>Saved colors</h2>
+          <span id="color-count">0</span>
+        </div>
+
+        <div class="saved-colors" id="saved-colors"></div>
+        <p class="empty-state" id="empty-state">Your collection is empty.</p>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
     <script src="popup.js"></script>
-</body>
+  </body>
 </html>
